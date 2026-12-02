@@ -1,0 +1,58 @@
+# Pipeline de Integracao Continua (CI) — API da Biblioteca CloudTech Solutions
+#
+# O que ele faz, a cada alteracao enviada ao repositorio:
+#   1. baixa o codigo-fonte;
+#   2. configura o ambiente Java 21;
+#   3. baixa as dependencias com o Maven;
+#   4. compila a aplicacao Spring Boot;
+#   5. executa os testes automatizados (JUnit 5 + MockMvc);
+#   6. publica o .jar gerado como artefato do GitHub Actions.
+#
+# Os passos 3, 4 e 5 acontecem no mesmo comando: "mvn clean package" resolve
+# as dependencias, compila e roda os testes antes de empacotar. Se um teste
+# falhar, o empacotamento nao acontece e o workflow fica vermelho — e esse e o
+# ponto do CI: o erro aparece no push, nao na apresentacao.
+
+name: CI - Build e Testes
+
+# Dispara automaticamente em push e em pull request para main e develop.
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    name: Compilar e testar
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Baixa o codigo-fonte do repositorio para a maquina do runner.
+      - name: Baixar o codigo
+        uses: actions/checkout@v5
+
+      # 2. Instala o JDK 21, a mesma versao declarada no pom.xml.
+      #    cache: maven guarda as dependencias entre execucoes, o que deixa os
+      #    proximos builds bem mais rapidos.
+      - name: Configurar Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # 3, 4 e 5. Baixa dependencias, compila, roda os testes e empacota.
+      #    -B (batch mode) tira as barras de progresso, deixando o log legivel.
+      - name: Compilar, testar e empacotar
+        run: mvn -B clean package
+
+      # 6. Publica o .jar para download na propria pagina da execucao.
+      #    if-no-files-found: error faz o workflow falhar se o jar nao existir,
+      #    em vez de passar silenciosamente sem artefato.
+      - name: Publicar o arquivo JAR
+        uses: actions/upload-artifact@v5
+        with:
+          name: biblioteca-cloudtech-jar
+          path: target/*.jar
+          if-no-files-found: error

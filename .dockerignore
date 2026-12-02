@@ -1,0 +1,10 @@
+# Nao entram na imagem: sao recriados no build ou nao servem em producao.
+target/
+.git/
+.github/
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.log

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- Projeto-pai do Spring Boot: centraliza as versoes das dependencias,
+	     por isso as dependencias abaixo nao precisam declarar <version>. -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.2</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>com.senai</groupId>
+	<artifactId>biblioteca-cloudtech</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>biblioteca-cloudtech</name>
+	<description>API REST de gerenciamento do acervo da biblioteca - CloudTech Solutions</description>
+
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+
+	<dependencies>
+		<!-- Spring Web MVC: controllers REST e conversao automatica para JSON. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<!-- Testes de controller com MockMvc (@WebMvcTest). -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Base de testes: JUnit 5, AssertJ, Hamcrest, Mockito e JsonPath.
+		     Declarada explicitamente para que jsonPath() esteja disponivel
+		     mesmo que o starter acima deixe de traze-la transitivamente. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<!-- Gera o .jar executavel (mvn clean package) e roda a aplicacao
+			     com mvn spring-boot:run. -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
